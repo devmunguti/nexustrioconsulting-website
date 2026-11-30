@@ -187,7 +187,6 @@ function Services() {
                     aria-describedby={error ? 'services-form-error' : undefined}
                     type="email"
                     name="email"
-                    placeholder="name@example.com"
                   />
                   <label htmlFor="services-service">Service Required <span aria-hidden="true">*</span></label>
                   <select
@@ -240,7 +239,7 @@ function Services() {
 
         <section className="cta-section">
           <CtaRay />
-          <div className="container cta-copy"><span>Let’s talk about your needs</span><h2>Looking for support with your organisation or business?</h2><i /><p>Book a consultation or email us to start a conversation.</p><div><a className="gold-button" href="/consultation">Book a consultation</a><a className="phone-button" href="mailto:info@nexustrioconsultancy.co.ke">Email us</a></div></div>
+          <div className="container cta-copy"><span>Let’s talk about your needs</span><h2>Looking for support with your organisation or business?</h2><i /><p>Book a consultation or email us to start a conversation.</p><div><a className="gold-button" href="/consultation">Book a consultation</a><a className="phone-button" href="mailto:hello@nexustrioconsulting.co.ke">Email us</a></div></div>
         </section>
       </main>
     </div>

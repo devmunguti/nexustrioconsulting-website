@@ -220,13 +220,13 @@ function Contact() {
         <div className="container">
           <div className="regional-card">
             <div className="regional-copy"><span>Worldwide service</span><h2>Business support for clients around the world</h2><p>Tell us where your organisation operates and what support you are looking for. We can discuss whether the services listed on this website fit your needs.</p><div><b>Accounting</b><b>Tax</b><b>Business advisory</b></div></div>
-            <aside><span>Contact</span><h3>Start a conversation</h3><p>Send your enquiry to our public contact email.</p><a href="mailto:info@nexustrioconsultancy.co.ke">✉ Email Nexus Trio</a></aside>
+            <aside><span>Contact</span><h3>Start a conversation</h3><p>Send your enquiry to our public contact email.</p><a href="mailto:hello@nexustrioconsulting.co.ke">✉ Email Nexus Trio</a></aside>
           </div>
         </div>
       </section>
 
       <section className="contact-cta">
-        <div className="container"><h2>Would you like to discuss your needs?</h2><p>Book a consultation or email us directly.</p><div><Button href="/consultation">Book a consultation</Button><a className="phone-button" href="mailto:info@nexustrioconsultancy.co.ke">Email Nexus Trio</a></div></div>
+        <div className="container"><h2>Would you like to discuss your needs?</h2><p>Book a consultation or email us directly.</p><div><Button href="/consultation">Book a consultation</Button><a className="phone-button" href="mailto:hello@nexustrioconsulting.co.ke">Email Nexus Trio</a></div></div>
       </section>
     </PageShell>
   )

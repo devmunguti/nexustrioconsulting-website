@@ -317,7 +317,7 @@ function Home() {
 
         <section className="cta-section">
           <CtaRay />
-          <div className="container cta-copy"><span>Let’s talk about your needs</span><h2>Looking for accounting, tax or business support?</h2><p>Book a consultation or email us to start a conversation.</p><div><Button href="/consultation">Book a consultation</Button><a className="phone-button" href="mailto:info@nexustrioconsultancy.co.ke">Email us</a></div></div>
+          <div className="container cta-copy"><span>Let’s talk about your needs</span><h2>Looking for accounting, tax or business support?</h2><p>Book a consultation or email us to start a conversation.</p><div><Button href="/consultation">Book a consultation</Button><a className="phone-button" href="mailto:hello@nexustrioconsulting.co.ke">Email us</a></div></div>
         </section>
       </main>
     </div>
