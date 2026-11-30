@@ -18,19 +18,14 @@ type FaqAccordionProps = {
 }
 
 function getInitialOpenId(items: FaqEntry[], defaultOpenId?: string) {
-  const hashId = window.location.hash.split('#').slice(2).join('#')
+  const hashId = decodeURIComponent(window.location.hash.slice(1))
   if (items.some((item) => item.id === hashId)) return hashId
   return items.some((item) => item.id === defaultOpenId) ? defaultOpenId : ''
 }
 
-function getRouteHash() {
-  return window.location.hash.split('#').slice(0, 2).join('#') || '#/'
-}
-
 function updateQuestionHash(questionId: string) {
-  const routeHash = getRouteHash()
-  const nextHash = questionId ? `${routeHash}#${encodeURIComponent(questionId)}` : routeHash
-  window.history.replaceState(null, '', nextHash)
+  const nextHash = questionId ? `#${encodeURIComponent(questionId)}` : ''
+  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${nextHash}`)
 }
 
 function FaqItems({ items }: Pick<FaqAccordionProps, 'items'>) {
@@ -66,8 +61,12 @@ function FaqAccordion({
 
   useEffect(() => {
     const syncOpenQuestion = () => {
-      const questionId = window.location.hash.split('#').slice(2).join('#')
-      if (!questionId) return
+      const questionId = decodeURIComponent(window.location.hash.slice(1))
+      if (!questionId) {
+        setSingleValue('')
+        setMultipleValue([])
+        return
+      }
       setSingleValue(questionId)
       setMultipleValue([questionId])
     }

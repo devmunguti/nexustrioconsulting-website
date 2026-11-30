@@ -25,7 +25,7 @@ function Consultation() {
       />
       <section className="consult-hero">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><b>Book a Consultation</b></nav>
+          <nav className="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><b>Book a Consultation</b></nav>
           <TypedHeading>Book a consultation</TypedHeading>
           <p>Use the contact options to discuss your needs and arrange a suitable time with the team.</p>
           <div className="consult-assurances"><span>Free consultation</span><span>Time to be agreed</span><span>Share documents only after agreeing a secure method</span></div>

@@ -28,6 +28,12 @@ Vercel environment you use and redeploy after changing it. Production
 builds do not fall back to `localhost:3001`; that default is only for local
 development.
 
+The frontend uses clean path URLs such as `/services` and `/team`. Set the
+Vercel project root directory to `frontend` so its `vercel.json` SPA rewrite is
+applied; this keeps direct visits and refreshes on those routes working. To use
+the public domain, add `nexustrioconsulting.co.ke` under the project's Vercel
+Domains settings and configure the DNS records Vercel provides.
+
 On Render, set the backend's `FRONTEND_ORIGIN` to the deployed Vercel origin.
 The value must exactly match the website origin, including `https://` and any
 custom domain, with no path. The API uses credentialed CORS, so a mismatch

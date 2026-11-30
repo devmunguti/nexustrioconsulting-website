@@ -1,11 +1,15 @@
+import { useState } from 'react'
 import PageShell from '../components/layout/PageShell'
 import PageMetadata from '../components/layout/PageMetadata'
 import TypedHeading from '../components/ui/TypedHeading'
 import { useEnquiryDialog } from '../components/ui/EnquiryDialogContext'
 import { teamMembers } from '../data/team'
+import { getEnquiryMessage, getEnquiryWhatsAppUrl } from '../data/enquiryConfig'
+import { siteConfig } from '../data/siteConfig'
 import './Team.css'
 
 function Team() {
+  const [activeMember, setActiveMember] = useState(null)
   const { openEnquiry } = useEnquiryDialog()
 
   return (
@@ -24,9 +28,11 @@ function Team() {
 
         <section className="nx-team-list" aria-label="Nexus Trio team members">
           <div className="container nx-team-list__grid">
-            {teamMembers.map((member) => {
+            {teamMembers.map((member, index) => {
               const firstName = member.name.split(' ')[0]
               const displayName = `${member.credentials ? `${member.credentials} ` : ''}${member.name}${member.postNominals ? `, ${member.postNominals}` : ''}`
+              const contactId = `team-contact-${index}`
+              const enquiry = `Talk to ${displayName}`
 
               return (
                 <article className="nx-team-card" key={member.name}>
@@ -46,10 +52,28 @@ function Team() {
                     <button
                       className="nx-team-card__button"
                       type="button"
-                      onClick={(event) => openEnquiry(`Talk to ${firstName}`, event.currentTarget)}
+                      aria-expanded={activeMember === member.name}
+                      aria-controls={contactId}
+                      onClick={() => setActiveMember(activeMember === member.name ? null : member.name)}
                     >
                       Talk to {firstName}
                     </button>
+                    <div className="nx-team-card__contact-links" id={contactId} hidden={activeMember !== member.name}>
+                      {siteConfig.company.whatsapp && (
+                        <a
+                          href={getEnquiryWhatsAppUrl(enquiry)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          WhatsApp {siteConfig.company.whatsapp.display}
+                        </a>
+                      )}
+                      <a
+                        href={`mailto:${member.email}?subject=${encodeURIComponent(enquiry)}&body=${encodeURIComponent(getEnquiryMessage(enquiry))}`}
+                      >
+                        Email {member.email}
+                      </a>
+                    </div>
                   </div>
                 </article>
               )

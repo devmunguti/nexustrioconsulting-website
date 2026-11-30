@@ -1,5 +1,6 @@
 import { services } from './services.js'
 import { siteConfig } from './siteConfig.js'
+import { teamMembers } from './team.js'
 
 export type FooterLink = {
   label: string
@@ -40,6 +41,7 @@ type FooterData = {
   services: FooterLink[]
   contact: {
     email: { label: string; href: string }
+    teamEmails: Array<{ owner: string; label: string; href: string }>
     phone: { label: string; href: string } | null
     address: string
     hours: string
@@ -74,24 +76,28 @@ export const footerData: FooterData = {
   cta: {
     heading: 'Ready for financial clarity?',
     label: 'Book a consultation',
-    href: '#/consultation',
+    href: '/consultation',
   },
   companyLinks: [
-    { label: 'About', href: '#/about' },
-    { label: 'Who We Serve', href: '#/who-we-serve' },
-    { label: 'How We Work', href: '#/services#how-we-work' },
-    { label: 'Testimonials', href: '#/#testimonials' },
-    { label: 'Team', href: '#/team' },
+    { label: 'About', href: '/about' },
+    { label: 'Who We Serve', href: '/who-we-serve' },
+    { label: 'How We Work', href: '/services#how-we-work' },
+    { label: 'Team', href: '/team' },
   ],
   services: services.map((service) => ({
     label: service.title,
-    href: `#/services#service-${service.slug}`,
+    href: `/services#service-${service.slug}`,
   })),
   contact: {
     email: {
       label: siteConfig.company.email,
       href: `mailto:${siteConfig.company.email}`,
     },
+    teamEmails: teamMembers.map((member) => ({
+      owner: member.name,
+      label: member.email,
+      href: `mailto:${member.email}`,
+    })),
     phone: siteConfig.company.phone
       ? { label: siteConfig.company.phone.display, href: siteConfig.company.phone.href }
       : null,

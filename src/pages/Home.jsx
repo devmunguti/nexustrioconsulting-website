@@ -2,10 +2,8 @@ import { useState } from 'react'
 import Navbar from '../components/layout/Navbar'
 import CtaRay from '../components/sections/CtaRay'
 import StatsSection from '../components/sections/StatsSection'
-import TestimonialSection from '../components/sections/TestimonialSection'
 import PageMetadata from '../components/layout/PageMetadata'
 import Button from '../components/ui/Button'
-import ImagePlaceholder from '../components/ui/ImagePlaceholder'
 import SectionHeading from '../components/ui/SectionHeading'
 import TypedHeading from '../components/ui/TypedHeading'
 import { Calculator, FileCheck2, HandCoins, Lightbulb, ReceiptText, Users } from 'lucide-react'
@@ -31,12 +29,6 @@ const serviceIcons = [
   Users,
   HandCoins,
   Calculator,
-]
-
-const audiences = [
-  ['NGOs', 'NGOs and community projects', 'Financial and project support shaped around your organisation’s needs.', 'Explore Services'],
-  ['SMEs', 'Small and medium-sized businesses', 'Practical support with the day-to-day numbers and obligations of running a business.', 'Explore Services'],
-  ['Startups', 'Startups and founders', 'Support as you set up, organise records and plan your next steps.', 'Explore Services'],
 ]
 
 const faqs = [
@@ -70,8 +62,8 @@ function Home() {
               <TypedHeading>Financial clarity for <span className="nx-home-hero__accent">growing businesses</span> and NGOs</TypedHeading>
               <p className="hero-lead">Accounting, tax, payroll, project finance and business advisory support for organisations and business owners worldwide.</p>
               <div className="hero-actions">
-                <Button href="#/consultation">Book a Consultation <span>→</span></Button>
-                <Button href="#/#services" variant="outline">View Services</Button>
+                <Button href="/consultation">Book a Consultation <span>→</span></Button>
+                <Button href="/#services" variant="outline">View Services</Button>
               </div>
             </div>
             <div className="hero-image hero-image--logo">
@@ -91,13 +83,6 @@ function Home() {
           </div>
         </section>
 
-        <section className="trust-strip">
-          <p>Support for NGOs, SMEs, startups and business owners worldwide</p>
-          <div className="container trust-items">
-            <span>NGOs</span><span>SMEs</span><span>Startups</span><span>Business owners</span>
-          </div>
-        </section>
-
         <StatsSection />
 
         <section className="section intro-section" id="about">
@@ -108,7 +93,7 @@ function Home() {
                 <h3>Financial and business support, explained clearly</h3>
                 <p>Nexus Trio Consulting supports NGOs, SMEs, startups and business owners with accounting, tax, payroll, registration and advisory services.</p>
                 <p>We work with clients worldwide. Tell us what you are trying to do, and we can discuss the support that fits.</p>
-                <div className="intro-actions"><Button href="#/about">About Our Firm</Button></div>
+                <div className="intro-actions"><Button href="/about">About Our Firm</Button></div>
               </div>
               <div className="arch-gallery">
                 <div className="arch arch-one"><img src={jacobPortrait} alt="Portrait of Jacob Kioko" width="1232" height="1277" loading="lazy" decoding="async" /></div>
@@ -128,7 +113,7 @@ function Home() {
                 <h2 id="nx-team-preview-heading">Meet our team</h2>
                 <p>Meet the people behind Nexus Trio Consulting.</p>
               </div>
-              <a href="#/team">Meet the team</a>
+              <a href="/team">Meet the team</a>
             </div>
             <div className="nx-team-preview__cards">
               {teamMembers.map((member) => (
@@ -168,13 +153,13 @@ function Home() {
                   return (
                     <a
                       className="card service-card"
-                      href="#/#home-carousel"
-                      key={slide.enquiry}
+                      href="/#home-carousel"
+                      key={slide.slug}
                       onClick={() => setActiveSlideIndex(index)}
                     >
                       <div className="service-icon"><Icon aria-hidden="true" size={22} strokeWidth={1.8} /></div>
-                      <h3>{slide.label}</h3>
-                      <p>{slide.headline}</p>
+                      <h3>{slide.headline}</h3>
+                      <p>{slide.line}</p>
                       <span className="service-card__link">View service <span aria-hidden="true">→</span></span>
                     </a>
                   )
@@ -205,27 +190,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="section audience-section" id="who-we-serve">
-          <div className="container">
-            <SectionHeading
-              eyebrow="Who we help"
-              title="NGOs, SMEs and startups"
-              description="We also support individual business owners around the world."
-            />
-            <div className="audience-grid">
-              {audiences.map(([tag, title, text, link]) => (
-                <article className="card audience-card" key={title}>
-                  <div className="audience-image"><ImagePlaceholder label={tag} searchTerms={`${tag} team reviewing a project budget`} aspectRatio="16 / 9" altText={`${tag} reviewing their financial records`} /><span>{tag}</span></div>
-                  <div className="audience-copy"><h3>{title}</h3><p>{text}</p><a href="#/#contact">{link} <span>→</span></a></div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <HomeTermExplainers />
-
-        <TestimonialSection />
 
         {siteConfig.advantages && siteConfig.advantages.length > 0 && (
           <section className="section advantage-section" id="why-us">
@@ -241,21 +206,6 @@ function Home() {
             </div>
           </section>
         )}
-
-        <section className="section scope-section">
-          <div className="container scope-grid">
-            <div className="scope-copy">
-              <SectionHeading
-                className="scope-copy__heading"
-                eyebrow="End-to-End Capabilities"
-                title="Everything your finances need in one place"
-                description="We function as your complete outsourced finance department or provide targeted statutory intervention to resolve bottlenecks and audit queries."
-              />
-              <Button href="#/#contact">Get Started <span>→</span></Button>
-            </div>
-            <div className="scope-image"><ImagePlaceholder label="Accounting and financial management" searchTerms="laptop, spreadsheet and calculator on a desk" aspectRatio="4 / 3" altText="Laptop displaying a spreadsheet beside a calculator" /><div><strong>Accounting and financial management</strong><span>Dedicated advisory and statutory compliance.</span></div></div>
-          </div>
-        </section>
 
         <section className="section faq-section" id="faq">
           <div className="container faq-grid">
@@ -289,7 +239,7 @@ function Home() {
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? 'home-form-error' : undefined}
                     name="name"
-                    placeholder="Your name"
+                    placeholder="Full name"
                   />
                   <div className="form-row">
                     <div>
@@ -301,7 +251,7 @@ function Home() {
                         aria-invalid={Boolean(error)}
                         aria-describedby={error ? 'home-form-error' : undefined}
                         name="phone"
-                        placeholder="+country code and number"
+                        placeholder="+254 7xx xxx xxx"
                       />
                     </div>
                     <div>
@@ -314,7 +264,7 @@ function Home() {
                         aria-describedby={error ? 'home-form-error' : undefined}
                         type="email"
                         name="email"
-                        placeholder="you@example.com"
+                        placeholder="name@example.com"
                       />
                     </div>
                   </div>
@@ -327,12 +277,12 @@ function Home() {
                     aria-describedby={error ? 'home-form-error' : undefined}
                     name="service"
                   >
-                    <option>NGO and Project Financial Management</option>
+                    <option>Tax Advisory and Compliance</option>
                     <option>Business Registration and Corporate Services</option>
                     <option>Payroll and HR Administration</option>
                     <option>Business Advisory and Consultancy</option>
                     <option>Accounting and Financial Management</option>
-                    <option>Tax Advisory and Compliance</option>
+                    <option>NGO and Project Financial Management</option>
                   </select>
                   <label htmlFor="home-message">Message / Key Requirements</label>
                   <textarea
@@ -341,7 +291,7 @@ function Home() {
                     aria-describedby={error ? 'home-form-error' : undefined}
                     name="message"
                     rows={3}
-                    placeholder="Tell us briefly about your organisation or query..."
+                    placeholder="Briefly describe your needs..."
                   />
                   <label className="form-consent" htmlFor="home-consent">
                     <input
@@ -367,7 +317,7 @@ function Home() {
 
         <section className="cta-section">
           <CtaRay />
-          <div className="container cta-copy"><span>Let’s talk about your needs</span><h2>Looking for accounting, tax or business support?</h2><p>Book a consultation or email us to start a conversation.</p><div><Button href="#/consultation">Book a consultation</Button><a className="phone-button" href="mailto:info@nexustrioconsultancy.co.ke">Email us</a></div></div>
+          <div className="container cta-copy"><span>Let’s talk about your needs</span><h2>Looking for accounting, tax or business support?</h2><p>Book a consultation or email us to start a conversation.</p><div><Button href="/consultation">Book a consultation</Button><a className="phone-button" href="mailto:info@nexustrioconsultancy.co.ke">Email us</a></div></div>
         </section>
       </main>
     </div>

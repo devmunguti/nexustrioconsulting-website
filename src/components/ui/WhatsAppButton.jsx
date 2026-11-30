@@ -58,7 +58,7 @@ function WhatsAppButton() {
     <a
       ref={buttonRef}
       className="whatsapp-button"
-      href="#/consultation"
+      href="/consultation"
       aria-label="Choose how to reach us"
       onClick={(event) => {
         event.preventDefault()

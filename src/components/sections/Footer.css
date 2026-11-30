@@ -162,6 +162,14 @@
   max-width: 230px;
 }
 
+.snapshot-footer__contact .snapshot-footer__link {
+  overflow-wrap: anywhere;
+}
+
+.snapshot-footer__contact .snapshot-footer__link strong {
+  color: var(--footer-text);
+}
+
 .snapshot-footer__socials ul {
   display: flex;
   flex-wrap: wrap;

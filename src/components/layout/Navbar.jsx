@@ -5,13 +5,13 @@ import landscapeLogo from '../../assets/nexus-trio-logo-landscape.png'
 import './Navbar.css'
 
 const navItems = [
-  ['Home', '#/'],
-  ['About Us', '#/about'],
-  ['Services', '#/services'],
-  ['Who We Serve', '#/who-we-serve'],
-  ['Why Us', '#/why-us'],
-  ['Team', '#/team'],
-  ['Contact', '#/contact'],
+  ['Home', '/'],
+  ['About Us', '/about'],
+  ['Services', '/services'],
+  ['Who We Serve', '/who-we-serve'],
+  ['Why Us', '/why-us'],
+  ['Team', '/team'],
+  ['Contact', '/contact'],
 ]
 
 const serviceMenuItems = [
@@ -210,7 +210,7 @@ function Navbar({ active = '' }) {
     return (
       <a
         className={mobile ? 'nx-mobile-services__link' : 'nx-services-dropdown__link'}
-        href={`#/services/${slug}`}
+        href={`/services/${slug}`}
         key={slug}
         role={mobile ? undefined : 'menuitem'}
         onClick={mobile ? closeMobileMenu : () => setDesktopServicesOpen(false)}
@@ -230,7 +230,7 @@ function Navbar({ active = '' }) {
       <header className="site-header nx-header">
         <div className="main-header">
           <nav className="container navbar" aria-label="Main navigation">
-            <a className="brand" href="#/" aria-label="Nexus Trio Consulting home">
+            <a className="brand" href="/" aria-label="Nexus Trio Consulting home">
               <img
                 className="header-logo"
                 src={landscapeLogo}
@@ -283,7 +283,7 @@ function Navbar({ active = '' }) {
                 <a className={active === label ? 'active' : ''} href={href} key={label}>{label}</a>
               ))}
             </div>
-            <Button href="#/consultation" className={`navbar-button ${active === 'Consultation' ? 'active-cta' : ''}`}>
+            <Button href="/consultation" className={`navbar-button ${active === 'Consultation' ? 'active-cta' : ''}`}>
               Book a consultation <span></span>
             </Button>
             <button
@@ -339,7 +339,7 @@ function Navbar({ active = '' }) {
             ))}
             <Button
               className="mobile-menu__cta"
-              href="#/consultation"
+              href="/consultation"
               onClick={closeMobileMenu}
             >
               Book a consultation<span aria-hidden="true"></span>

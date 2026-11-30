@@ -6,6 +6,7 @@ export const teamMembers = [
     name: 'Jacob Kioko',
     credentials: 'CPA',
     photoPath: jacobPortrait,
+    email: 'jacobkioko@nexustrioconsulting.co.ke',
     role: '',
     bio: '',
     // TODO: Add a verified role and short bio when provided.
@@ -15,6 +16,7 @@ export const teamMembers = [
     credentials: 'CPA',
     postNominals: 'MSc',
     photoPath: nicholasPortrait,
+    email: 'muasanicholas@nexustrioconsulting.co.ke',
     role: '',
     bio: '',
     // TODO: Add a verified role and short bio when provided.

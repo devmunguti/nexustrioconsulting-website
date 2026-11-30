@@ -89,7 +89,7 @@ function TestimonialsAdmin() {
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <main className="testimonial-admin" id="main-content" tabIndex="-1">
       <div className="container">
-        <a className="testimonial-admin__back" href="#/">← Back to website</a>
+        <a className="testimonial-admin__back" href="/">← Back to website</a>
         <header className="testimonial-admin__header">
           <div>
             <span className="eyebrow">Private review area</span>

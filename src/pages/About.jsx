@@ -24,7 +24,7 @@ function About() {
       <main id="main-content" tabIndex="-1">
         <section className="about-hero">
           <div className="container">
-            <nav className="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><b>About Us</b></nav>
+            <nav className="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><b>About Us</b></nav>
             <div className="about-hero-grid">
               <div>
                 <TypedHeading>About <span>Nexus Trio Consulting</span></TypedHeading>
@@ -143,7 +143,7 @@ function About() {
 
         <section className="cta-section" id="contact">
           <CtaRay />
-          <div className="container cta-copy"><span>Speak with our team</span><h2>Would you like to discuss your support needs?</h2><p>Book a consultation or email our team.</p><div><a className="gold-button" href="#/consultation">Book a consultation</a><a className="phone-button" href={`mailto:${siteConfig.company.email}`}>Email us</a></div></div>
+          <div className="container cta-copy"><span>Speak with our team</span><h2>Would you like to discuss your support needs?</h2><p>Book a consultation or email our team.</p><div><a className="gold-button" href="/consultation">Book a consultation</a><a className="phone-button" href={`mailto:${siteConfig.company.email}`}>Email us</a></div></div>
         </section>
       </main>
     </div>

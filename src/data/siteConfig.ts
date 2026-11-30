@@ -104,7 +104,7 @@ export const siteConfig: SiteConfig = {
     name: 'Nexus Trio Consulting',
     legalName: 'Nexus Trio Consulting Ltd',
     registrationNumber: null,
-    email: 'info@nexustrioconsultancy.co.ke',
+    email: 'nexustrioconsulting@gmail.com',
     phone: null,
     whatsapp: configuredWhatsapp,
     address: null,

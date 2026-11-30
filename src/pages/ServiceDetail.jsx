@@ -8,7 +8,7 @@ import { services } from '../data/services'
 import { faqs } from '../data/faqs'
 
 function ServiceDetail() {
-  const routePath = window.location.hash.split('#')[1] || ''
+  const routePath = window.location.pathname
   const slug = routePath.split('/').pop()
   const service = services.find((item) => item.slug === slug)
   const serviceFaqs = service ? faqs.filter((faq) => faq.serviceSlugs?.includes(service.slug)) : []
@@ -31,7 +31,7 @@ function ServiceDetail() {
               ))}
             </ul>
           )}
-          <Button href="#/consultation">Book a consultation</Button>
+          <Button href="/consultation">Book a consultation</Button>
         </div>
       </section>
       <Glossary />

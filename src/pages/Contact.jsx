@@ -18,7 +18,7 @@ function Contact() {
       />
       <section className="contact-hero">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><b>Contact Us</b></nav>
+          <nav className="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><b>Contact Us</b></nav>
           <TypedHeading>Get in touch with Nexus Trio</TypedHeading>
           <p>Contact us about accounting, tax, payroll, business registration, project finance or business advisory support. We work with clients worldwide.</p>
         </div>
@@ -128,7 +128,7 @@ function Contact() {
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? 'contact-error' : undefined}
                     name="fullName"
-                    placeholder="Your name"
+                    placeholder="Full name"
                   />
                   <label htmlFor="contact-organization">Organization / Company Name <span aria-hidden="true">*</span></label>
                   <input
@@ -138,7 +138,7 @@ function Contact() {
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? 'contact-error' : undefined}
                     name="organization"
-                    placeholder="Your organisation or business"
+                    placeholder="Organisation or business"
                   />
                 </div>
                 <div className="contact-form-row">
@@ -151,7 +151,7 @@ function Contact() {
                     aria-describedby={error ? 'contact-error' : undefined}
                     type="email"
                     name="email"
-                    placeholder="you@example.com"
+                    placeholder="name@example.com"
                   />
                   <label htmlFor="contact-phone">Phone Number (optional; include country code)</label>
                   <input
@@ -159,7 +159,7 @@ function Contact() {
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? 'contact-error' : undefined}
                     name="phone"
-                    placeholder="+country code and number"
+                    placeholder="+254 7xx xxx xxx"
                   />
                 </div>
                 <label htmlFor="contact-service">Primary Area of Interest <span aria-hidden="true">*</span></label>
@@ -172,13 +172,13 @@ function Contact() {
                   name="service"
                   defaultValue=""
                 >
-                  <option value="" disabled>Select an advisory service...</option>
-                  <option>NGO and Project Financial Management</option>
+                  <option value="" disabled>Choose a service</option>
+                  <option>Tax Advisory and Compliance</option>
                   <option>Business Registration and Corporate Services</option>
                   <option>Payroll and HR Administration</option>
                   <option>Business Advisory and Consultancy</option>
                   <option>Accounting and Financial Management</option>
-                  <option>Tax Advisory and Compliance</option>
+                  <option>NGO and Project Financial Management</option>
                 </select>
                 <label htmlFor="contact-message">Context &amp; Specific Requirements <span aria-hidden="true">*</span></label>
                 <textarea
@@ -189,7 +189,7 @@ function Contact() {
                   aria-describedby={error ? 'contact-error' : undefined}
                   name="message"
                   rows={6}
-                  placeholder="Briefly outline your organization's statutory situation, audit timeline or current tax needs..."
+                  placeholder="Briefly describe your requirements..."
                 />
                 <label className="form-consent" htmlFor="contact-consent">
                   <input
@@ -226,7 +226,7 @@ function Contact() {
       </section>
 
       <section className="contact-cta">
-        <div className="container"><h2>Would you like to discuss your needs?</h2><p>Book a consultation or email us directly.</p><div><Button href="#/consultation">Book a consultation</Button><a className="phone-button" href="mailto:info@nexustrioconsultancy.co.ke">Email Nexus Trio</a></div></div>
+        <div className="container"><h2>Would you like to discuss your needs?</h2><p>Book a consultation or email us directly.</p><div><Button href="/consultation">Book a consultation</Button><a className="phone-button" href="mailto:info@nexustrioconsultancy.co.ke">Email Nexus Trio</a></div></div>
       </section>
     </PageShell>
   )

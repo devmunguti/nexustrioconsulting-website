@@ -18,7 +18,7 @@ export function EnquiryDialogProvider({ children }) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
       if (!(event.target instanceof Element)) return
 
-      const link = event.target.closest('a[href="#/consultation"]')
+      const link = event.target.closest('a[href="/consultation"]')
       if (!link) return
 
       event.preventDefault()

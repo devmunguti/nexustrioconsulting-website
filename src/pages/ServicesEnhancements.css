@@ -9,8 +9,7 @@
   text-align: center;
 }
 
-.nx-tax-services__heading > span,
-.nx-tax-services__label {
+.nx-tax-services__heading > span {
   color: var(--gold-text);
   font-size: 13px;
   font-weight: 800;

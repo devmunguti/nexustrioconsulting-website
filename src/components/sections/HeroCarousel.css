@@ -60,20 +60,6 @@
   padding: 48px 0 68px 64px;
 }
 
-.kra-hero__label {
-  display: inline-flex;
-  max-width: 100%;
-  align-items: center;
-  padding: 7px 12px;
-  border: 1px solid rgba(255, 255, 255, .32);
-  border-radius: 999px;
-  background: rgba(17, 17, 17, .55);
-  color: var(--kra-hero-white);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
 .kra-hero__audience {
   margin-bottom: 10px;
   color: var(--kra-hero-white);

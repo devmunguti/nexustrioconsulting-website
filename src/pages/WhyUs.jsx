@@ -1,5 +1,4 @@
 import PageShell from '../components/layout/PageShell'
-import TestimonialSection from '../components/sections/TestimonialSection'
 import PageMetadata from '../components/layout/PageMetadata'
 import TypedHeading from '../components/ui/TypedHeading'
 import { siteConfig } from '../data/siteConfig'
@@ -17,7 +16,7 @@ function WhyUs() {
       />
       <section className="why-hero">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><b>Why Us</b></nav>
+          <nav className="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><b>Why Us</b></nav>
           <div className="why-hero-copy">
             <span>Why choose us</span>
             <TypedHeading>Support shaped around your needs</TypedHeading>
@@ -72,10 +71,8 @@ function WhyUs() {
         </section>
       )}
 
-      <TestimonialSection />
-
       <section className="why-cta">
-        <div className="container"><span>Let’s talk</span><h2>Would you like to discuss your support needs?</h2><p>Book a consultation or email us.</p><div><a className="gold-button" href="#/consultation">Book a consultation</a><a className="phone-button" href={`mailto:${siteConfig.company.email}`}>Email us</a></div></div>
+        <div className="container"><span>Let’s talk</span><h2>Would you like to discuss your support needs?</h2><p>Book a consultation or email us.</p><div><a className="gold-button" href="/consultation">Book a consultation</a><a className="phone-button" href={`mailto:${siteConfig.company.email}`}>Email us</a></div></div>
       </section>
     </PageShell>
   )

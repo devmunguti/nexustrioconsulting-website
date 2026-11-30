@@ -13,9 +13,34 @@ const Team = lazy(() => import('./pages/Team'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Consultation = lazy(() => import('./pages/Consultation'))
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'))
-const TestimonialsAdmin = lazy(() => import('./pages/TestimonialsAdmin'))
 
-function HashTargetScroller({ targetId }) {
+function normalizeLegacyHashRoute() {
+  const legacyRoute = window.location.hash.match(/^#(\/[^#]*)(?:#(.+))?$/)
+  if (!legacyRoute) return false
+
+  const pathname = legacyRoute[1] === '/faq' ? '/team' : legacyRoute[1]
+  const hash = legacyRoute[2] ? `#${legacyRoute[2]}` : ''
+  window.history.replaceState(
+    null,
+    '',
+    `${pathname}${window.location.search}${hash}`,
+  )
+  return true
+}
+
+function getInitialLocation() {
+  normalizeLegacyHashRoute()
+  if (window.location.pathname === '/faq') {
+    window.history.replaceState(null, '', `/team${window.location.search}${window.location.hash}`)
+  }
+
+  return {
+    pathname: window.location.pathname,
+    hash: window.location.hash,
+  }
+}
+
+function HashTargetScroller({ targetId, routePath }) {
   useEffect(() => {
     if (!targetId) return undefined
 
@@ -27,21 +52,20 @@ function HashTargetScroller({ targetId }) {
     })
 
     return () => window.cancelAnimationFrame(frame)
-  }, [targetId])
+  }, [routePath, targetId])
 
   return null
 }
 
 function App() {
-  const [route, setRoute] = useState(window.location.hash)
-  const routeParts = route.split('#')
-  const routePath = routeParts[1] ? `#${routeParts[1]}` : route
-  const targetId = routeParts[2]
+  const [location, setLocation] = useState(getInitialLocation)
+  const routePath = location.pathname
+  const targetId = location.hash.slice(1)
 
   useEffect(() => {
     const previousScrollRestoration = window.history.scrollRestoration
     window.history.scrollRestoration = 'manual'
-    if (!window.location.hash || window.location.hash === '#/') {
+    if (window.location.pathname === '/' && !window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     }
 
@@ -51,16 +75,58 @@ function App() {
   }, [])
 
   useEffect(() => {
-    const updateRoute = () => setRoute(window.location.hash)
-    window.addEventListener('hashchange', updateRoute)
-    return () => window.removeEventListener('hashchange', updateRoute)
+    const updateLocation = () => {
+      setLocation({
+        pathname: window.location.pathname,
+        hash: window.location.hash,
+      })
+    }
+
+    const handlePopState = () => {
+      updateLocation()
+      if (!window.location.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      }
+    }
+
+    const handleHashChange = () => {
+      normalizeLegacyHashRoute()
+      updateLocation()
+    }
+
+    const handleInternalNavigation = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      if (!(event.target instanceof Element)) return
+
+      const link = event.target.closest('a[href]')
+      if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return
+
+      const destination = new URL(link.href, window.location.href)
+      if (destination.origin !== window.location.origin) return
+      if (destination.pathname === '/consultation' && !destination.search && !destination.hash) return
+      if (destination.pathname === window.location.pathname && destination.search === window.location.search) return
+
+      event.preventDefault()
+      window.history.pushState(null, '', `${destination.pathname}${destination.search}${destination.hash}`)
+      setLocation({
+        pathname: destination.pathname,
+        hash: destination.hash,
+      })
+
+      if (!destination.hash) {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
+      }
+    }
+
+    window.addEventListener('popstate', handlePopState)
+    window.addEventListener('hashchange', handleHashChange)
+    document.addEventListener('click', handleInternalNavigation)
+    return () => {
+      window.removeEventListener('popstate', handlePopState)
+      window.removeEventListener('hashchange', handleHashChange)
+      document.removeEventListener('click', handleInternalNavigation)
+    }
   }, [])
-
-  useEffect(() => {
-    if (routePath !== '#/faq') return
-
-    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/team`)
-  }, [routePath])
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || typeof IntersectionObserver === 'undefined') {
@@ -111,30 +177,25 @@ function App() {
   }, [])
 
   let page
-  if (routePath === '#/admin/testimonials') page = <TestimonialsAdmin />
-  else if (routePath === '#/services') page = <Services />
-  else if (routePath === '#/about') page = <About />
-  else if (routePath === '#/who-we-serve') page = <WhoWeServe />
-  else if (routePath === '#/why-us') page = <WhyUs />
-  else if (routePath === '#/team' || routePath === '#/faq') page = <Team />
-  else if (routePath === '#/contact') page = <Contact />
-  else if (routePath === '#/consultation') page = <Consultation />
-  else if (routePath.startsWith('#/services/')) page = <ServiceDetail />
+  if (routePath === '/services') page = <Services />
+  else if (routePath === '/about') page = <About />
+  else if (routePath === '/who-we-serve') page = <WhoWeServe />
+  else if (routePath === '/why-us') page = <WhyUs />
+  else if (routePath === '/team' || routePath === '/faq') page = <Team />
+  else if (routePath === '/contact') page = <Contact />
+  else if (routePath === '/consultation') page = <Consultation />
+  else if (routePath.startsWith('/services/')) page = <ServiceDetail />
   else page = <Home />
 
   return (
     <EnquiryDialogProvider>
       <>
         <Suspense fallback={<div className="page-loading" role="status">Loading page…</div>}>
-          <HashTargetScroller targetId={targetId} />
+          <HashTargetScroller targetId={targetId} routePath={routePath} />
           {page}
         </Suspense>
-        {routePath !== '#/admin/testimonials' && (
-          <>
-            <Footer />
-            <WhatsAppButton />
-          </>
-        )}
+        <Footer />
+        <WhatsAppButton />
       </>
     </EnquiryDialogProvider>
   )

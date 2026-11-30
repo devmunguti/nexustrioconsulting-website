@@ -94,7 +94,7 @@ function HeroCarousel({ activeIndex, onActiveIndexChange }) {
         {heroSlides.map((slide, index) => (
           <article
             className="kra-hero__slide"
-            key={slide.label}
+            key={slide.slug}
             aria-label={`${index + 1} of ${heroSlides.length}`}
             aria-hidden={index !== activeIndex}
             aria-roledescription="slide"
@@ -115,7 +115,6 @@ function HeroCarousel({ activeIndex, onActiveIndexChange }) {
             />
             <div className="kra-hero__content">
               <p className="kra-hero__audience">For NGOs, SMEs, startups and business owners</p>
-              <span className="kra-hero__label">{slide.label}</span>
               <h2 className="kra-hero__headline">{slide.headline}</h2>
               <p className="kra-hero__line">{slide.line}</p>
               <div className="kra-hero__actions">
@@ -159,7 +158,7 @@ function HeroCarousel({ activeIndex, onActiveIndexChange }) {
         {heroSlides.map((slide, index) => (
           <button
             className={`kra-hero__dot${index === activeIndex ? ' kra-hero__dot--active' : ''}`}
-            key={slide.label}
+            key={slide.slug}
             type="button"
             aria-label={`Go to slide ${index + 1}`}
             aria-current={index === activeIndex ? 'true' : undefined}

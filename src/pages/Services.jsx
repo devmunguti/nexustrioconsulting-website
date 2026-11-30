@@ -41,7 +41,7 @@ function Services() {
       <main id="main-content" tabIndex="-1">
         <section className="services-hero">
           <div className="container">
-            <nav className="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><b>Our Services</b></nav>
+            <nav className="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><b>Our Services</b></nav>
             <TypedHeading>Comprehensive Financial &amp; <span>Statutory Advisory</span></TypedHeading>
             <i />
             <p>Accounting, tax, payroll, project finance and business advisory for organisations and business owners worldwide, with support for Kenyan requirements.</p>
@@ -73,7 +73,7 @@ function Services() {
                   <div className="catalog-icon">{service.icon}</div>
                   <h3>{service.headline}</h3>
                   <p>{service.summary}</p>
-                  <a href={`#/services/${service.slug}`}>View service <b>→</b></a>
+                  <a href={`/services/${service.slug}`}>View service <b>→</b></a>
                 </article>
               ))}
             </div>
@@ -93,7 +93,6 @@ function Services() {
 
                 return (
                   <article className="nx-tax-services__card" id={slide.slug} key={slide.slug}>
-                    <span className="nx-tax-services__label">{slide.label}</span>
                     <h3>{slide.headline}</h3>
                     <p>{slide.line}</p>
                     {explainerItems.length > 0 && (
@@ -167,7 +166,7 @@ function Services() {
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? 'services-form-error' : undefined}
                     name="name"
-                    placeholder="Your name"
+                    placeholder="Full name"
                   />
                   <label htmlFor="services-phone">Phone Number (include country code) <span aria-hidden="true">*</span></label>
                   <input
@@ -177,7 +176,7 @@ function Services() {
                     aria-invalid={Boolean(error)}
                     aria-describedby={error ? 'services-form-error' : undefined}
                     name="phone"
-                    placeholder="+country code and number"
+                    placeholder="+254 7xx xxx xxx"
                   />
                   <label htmlFor="services-email">Corporate / Official Email <span aria-hidden="true">*</span></label>
                   <input
@@ -188,7 +187,7 @@ function Services() {
                     aria-describedby={error ? 'services-form-error' : undefined}
                     type="email"
                     name="email"
-                    placeholder="you@example.com"
+                    placeholder="name@example.com"
                   />
                   <label htmlFor="services-service">Service Required <span aria-hidden="true">*</span></label>
                   <select
@@ -200,13 +199,13 @@ function Services() {
                     name="service"
                     defaultValue=""
                   >
-                    <option value="" disabled>Select an area of expertise</option>
-                    <option>NGO and Project Financial Management</option>
+                    <option value="" disabled>Choose a service</option>
+                    <option>Tax Advisory and Compliance</option>
                     <option>Business Registration and Corporate Services</option>
                     <option>Payroll and HR Administration</option>
                     <option>Business Advisory and Consultancy</option>
                     <option>Accounting and Financial Management</option>
-                    <option>Tax Advisory and Compliance</option>
+                    <option>NGO and Project Financial Management</option>
                   </select>
                   <label htmlFor="services-message">Specific Requirements or Timelines</label>
                   <textarea
@@ -215,7 +214,7 @@ function Services() {
                     aria-describedby={error ? 'services-form-error' : undefined}
                     name="message"
                     rows={3}
-                    placeholder="Briefly describe your entity, upcoming grant, tax issue or preferred onboarding date..."
+                    placeholder="Briefly describe your needs..."
                   />
                   <label className="form-consent" htmlFor="services-consent">
                     <input
@@ -241,7 +240,7 @@ function Services() {
 
         <section className="cta-section">
           <CtaRay />
-          <div className="container cta-copy"><span>Let’s talk about your needs</span><h2>Looking for support with your organisation or business?</h2><i /><p>Book a consultation or email us to start a conversation.</p><div><a className="gold-button" href="#/consultation">Book a consultation</a><a className="phone-button" href="mailto:info@nexustrioconsultancy.co.ke">Email us</a></div></div>
+          <div className="container cta-copy"><span>Let’s talk about your needs</span><h2>Looking for support with your organisation or business?</h2><i /><p>Book a consultation or email us to start a conversation.</p><div><a className="gold-button" href="/consultation">Book a consultation</a><a className="phone-button" href="mailto:info@nexustrioconsultancy.co.ke">Email us</a></div></div>
         </section>
       </main>
     </div>

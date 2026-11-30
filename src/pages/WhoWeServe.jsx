@@ -1,5 +1,4 @@
 import PageShell from '../components/layout/PageShell'
-import TestimonialSection from '../components/sections/TestimonialSection'
 import PageMetadata from '../components/layout/PageMetadata'
 import SectionHeading from '../components/ui/SectionHeading'
 import TypedHeading from '../components/ui/TypedHeading'
@@ -42,7 +41,7 @@ function WhoWeServe() {
       />
       <section className="who-hero">
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb"><a href="#/">Home</a><span>/</span><b>Who We Serve</b></nav>
+          <nav className="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><b>Who We Serve</b></nav>
           <div className="who-hero-grid">
             <div>
               <TypedHeading>Who we help</TypedHeading>
@@ -86,7 +85,7 @@ function WhoWeServe() {
                       {points.slice(0, 2).map((point) => <div key={point}><b>{sector.icon}</b><span>{point}</span></div>)}
                     </div>
                   )}
-                  <a href="#/services">Explore services →</a>
+                  <a href="/services">Explore services →</a>
                 </div>
                 {hasPanel && (
                   <aside className="sector-panel">
@@ -117,14 +116,12 @@ function WhoWeServe() {
         </section>
       )}
 
-      <TestimonialSection />
-
       <section className="who-cta">
         <div className="container">
           <span>Let’s talk about your needs</span>
           <h2>Find the support that fits your organisation or business.</h2>
           <p>Book a consultation or email us.</p>
-          <div><a href={`mailto:${siteConfig.company.email}`}>Email us</a><a href="#/consultation">Book a consultation</a></div>
+          <div><a href={`mailto:${siteConfig.company.email}`}>Email us</a><a href="/consultation">Book a consultation</a></div>
         </div>
       </section>
     </PageShell>

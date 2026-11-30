@@ -139,7 +139,7 @@ function Footer() {
           >
             <motion.section className="snapshot-footer__brand" variants={columnVariants}>
               <h2 className="snapshot-footer__sr-only">About {footerData.companyName}</h2>
-              <a className="snapshot-footer__logo" href="#/" aria-label={`${footerData.companyName} home`}>
+              <a className="snapshot-footer__logo" href="/" aria-label={`${footerData.companyName} home`}>
                 <img src={companyLogo} alt={footerData.logoAlt} width="750" height="504" loading="lazy" decoding="async" />
               </a>
               <p>{footerData.description}</p>
@@ -155,6 +155,14 @@ function Footer() {
                 <nav aria-label={footerData.navLabels.contact}>
                   <ul>
                     <li><a className="snapshot-footer__link" href={footerData.contact.email.href}>{footerData.contact.email.label}</a></li>
+                    {footerData.contact.teamEmails.map((email) => (
+                      <li key={email.href}>
+                        <a className="snapshot-footer__link" href={email.href}>
+                          <strong>{email.owner}</strong><br />
+                          {email.label}
+                        </a>
+                      </li>
+                    ))}
                     {footerData.contact.phone && (
                       <li><a className="snapshot-footer__link" href={footerData.contact.phone.href}>{footerData.contact.phone.label}</a></li>
                     )}
