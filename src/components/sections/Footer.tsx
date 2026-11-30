@@ -159,7 +159,7 @@ function Footer() {
                       <li key={email.href}>
                         <a className="snapshot-footer__link" href={email.href}>
                           <strong>{email.owner}</strong><br />
-                          {email.label}
+                          <span className="snapshot-footer__contact-email">{email.label}</span>
                         </a>
                       </li>
                     ))}

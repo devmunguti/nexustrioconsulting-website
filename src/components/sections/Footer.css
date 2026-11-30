@@ -170,6 +170,10 @@
   color: var(--footer-text);
 }
 
+.snapshot-footer__contact-email {
+  font-size: 10px;
+}
+
 .snapshot-footer__socials ul {
   display: flex;
   flex-wrap: wrap;
