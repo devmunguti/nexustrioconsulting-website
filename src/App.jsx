@@ -1,7 +1,7 @@
 import Footer from './components/sections/Footer'
 import WhatsAppButton from './components/ui/WhatsAppButton'
 import { EnquiryDialogProvider } from './components/ui/EnquiryDialogProvider'
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import './App.css'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -55,6 +55,39 @@ function HashTargetScroller({ targetId, routePath }) {
   }, [routePath, targetId])
 
   return null
+}
+
+function ScrollProgress() {
+  const progressRef = useRef(null)
+
+  useEffect(() => {
+    let frameId = 0
+
+    const updateProgress = () => {
+      if (frameId) return
+
+      frameId = window.requestAnimationFrame(() => {
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight
+        const progress = scrollableHeight > 0
+          ? Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
+          : 0
+        progressRef.current?.style.setProperty('--scroll-progress', progress)
+        frameId = 0
+      })
+    }
+
+    window.addEventListener('scroll', updateProgress, { passive: true })
+    window.addEventListener('resize', updateProgress)
+    updateProgress()
+
+    return () => {
+      window.removeEventListener('scroll', updateProgress)
+      window.removeEventListener('resize', updateProgress)
+      if (frameId) window.cancelAnimationFrame(frameId)
+    }
+  }, [])
+
+  return <div ref={progressRef} className="nx-scroll-progress" aria-hidden="true" />
 }
 
 function App() {
@@ -136,7 +169,8 @@ function App() {
     const root = document.getElementById('root')
     if (!root) return undefined
 
-    const selector = 'main section:not([class*="hero"]), main .service-card, main .catalog-card, main .audience-card'
+    const revealCards = '.service-card, .catalog-card, .audience-card, .nx-team-card, .nx-team-preview__card, .nx-tax-services__card, .nx-home-process__step, .pillar-list article, .sector-section'
+    const selector = `main section:not([class*="hero"]), main ${revealCards}`
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -146,16 +180,23 @@ function App() {
       })
     }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' })
 
+    const observeTarget = (target) => {
+      if (target.hasAttribute('data-scroll-reveal')) return
+
+      target.setAttribute('data-scroll-reveal', '')
+      if (target.matches(revealCards) && target.parentElement) {
+        const siblings = [...target.parentElement.children]
+          .filter((sibling) => sibling.matches(revealCards))
+        const index = siblings.indexOf(target)
+        target.style.setProperty('--scroll-reveal-delay', `${Math.min(index, 5) * 55}ms`)
+      }
+      observer.observe(target)
+    }
+
     const observeTargets = (node) => {
       if (!(node instanceof Element)) return
-      if (node.matches(selector)) {
-        node.setAttribute('data-scroll-reveal', '')
-        observer.observe(node)
-      }
-      node.querySelectorAll(selector).forEach((target) => {
-        target.setAttribute('data-scroll-reveal', '')
-        observer.observe(target)
-      })
+      if (node.matches(selector)) observeTarget(node)
+      node.querySelectorAll(selector).forEach(observeTarget)
     }
 
     observeTargets(root)
@@ -171,6 +212,7 @@ function App() {
       document.documentElement.classList.remove('scroll-reveal-active')
       root.querySelectorAll('[data-scroll-reveal]').forEach((node) => {
         node.removeAttribute('data-scroll-reveal')
+        node.style.removeProperty('--scroll-reveal-delay')
         node.classList.remove('is-scroll-visible')
       })
     }
@@ -190,6 +232,7 @@ function App() {
   return (
     <EnquiryDialogProvider>
       <>
+        <ScrollProgress />
         <Suspense fallback={<div className="page-loading" role="status">Loading page…</div>}>
           <HashTargetScroller targetId={targetId} routePath={routePath} />
           {page}
