@@ -59,7 +59,7 @@
 }
 .services-panel .section-heading h2 span,
 .stats-section .section-heading h2 span { color: var(--gold); }
-.hero-copy h1 { width: 100%; max-width: 100%; color: #fff; font-size: 52px; line-height: 1.02; margin: 17px 0 20px; }
+.hero-copy h1 { width: 100%; max-width: 100%; color: #fff; font-size: 52px; line-height: 1.14; margin: 17px 0 20px; }
 .hero-copy h1 .nx-home-hero__accent { color: var(--gold); border-bottom: 2px solid var(--gold); padding-bottom: 3px; }
 .hero-lead { max-width: 500px; color: #dae3eb; font-size: 14px; line-height: 1.75; }
 .hero-actions { display: flex; gap: 12px; margin-top: 28px; }
@@ -1501,5 +1501,76 @@ html.scroll-reveal-active [data-scroll-reveal].is-scroll-visible .section-headin
     animation: none;
     opacity: 1;
     transform: translate(-50%,-50%);
+  }
+}
+
+@media (max-width: 600px) {
+  .home-page .contact-card label,
+  .home-page .form-consent,
+  .home-page .privacy,
+  .home-page .image-badge small,
+  .home-page .trust-strip > p,
+  .home-page .trust-items,
+  .home-page .service-card__link,
+  .home-page .bento small,
+  .services-page .services-metrics span,
+  .services-page .catalog-card > p,
+  .services-page .catalog-card li,
+  .services-page .catalog-card > a,
+  .services-page .workflow-grid p,
+  .services-page .faq-heading p,
+  .services-page .faq-item p,
+  .services-page .services-contact-card > p,
+  .services-page .services-contact-card label,
+  .services-page .services-contact-card form small,
+  .about-page p,
+  .about-page .about-metrics span,
+  .inner-page small,
+  .inner-page label,
+  .inner-page .sector-label,
+  .inner-page .who-metrics span,
+  .inner-page .who-section-heading p,
+  .inner-page .who-hero-grid p,
+  .inner-page .sector-copy > p,
+  .inner-page .sector-panel p,
+  .inner-page .who-cta p,
+  .inner-page .why-hero-copy p,
+  .inner-page .why-section-heading p,
+  .inner-page .why-metrics p,
+  .inner-page .pillars-grid article > p,
+  .inner-page .why-cta p,
+  .inner-page .contact-intro p,
+  .inner-page .emergency-card p,
+  .inner-page .office-detail-list section p,
+  .inner-page .map-graphic p,
+  .inner-page .inquiry-heading p,
+  .inner-page .regional-copy > p,
+  .inner-page .regional-card aside p,
+  .inner-page .contact-cta p,
+  .inner-page .expect-heading p,
+  .inner-page .expect-steps p,
+  .inner-page .consult-confidential p,
+  .inner-page .booking-submit p,
+  .inner-page .booking-success p,
+  .inner-page .consult-faq-heading p,
+  .inner-page .consult-faq-list article p,
+  .inner-page .consultation-quick__note,
+  .inner-page .consult-assurances,
+  .inner-page .confidence-grid blockquote,
+  .inner-page .advisor-spotlight h3,
+  .inner-page .advisor-spotlight article strong,
+  .inner-page .advisor-spotlight article span,
+  .inner-page .advisor-spotlight article b,
+  .inner-page .focus-option strong,
+  .inner-page .date-pill strong,
+  .inner-page .time-pill,
+  .inner-page .contact-cta .phone-button,
+  .inner-page .why-metrics h2,
+  .inner-page .pillar-result,
+  .inner-page .comparison-row span,
+  .inner-page .why-comparison-row span,
+  .inner-page .comparison-row span::before,
+  .inner-page .why-comparison-row span::before {
+    font-size: 12px;
   }
 }

@@ -294,6 +294,12 @@
     align-items: flex-start;
     flex-direction: column;
     padding: 20px 0;
+    font-size: 12px;
+  }
+
+  .snapshot-footer__contact-email,
+  .snapshot-footer__back-top {
+    font-size: 12px;
   }
 
   .snapshot-footer__legal {
