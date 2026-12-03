@@ -48,7 +48,7 @@ function Home() {
       <Navbar active="Home" />
       <HeroCarousel activeIndex={activeSlideIndex} onActiveIndexChange={setActiveSlideIndex} />
       <PageMetadata
-        title="Nexus Trio Consulting | Accounting, Tax and Business Support"
+        title="Nexus Trio Consulting | Tax, Accounting & Business Support in Kenya"
         description="Accounting, tax, payroll, NGO project financial management, registration and business advisory support for organisations and business owners worldwide."
       />
 

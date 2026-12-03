@@ -34,7 +34,7 @@ function Services() {
     <div className="services-page">
       <Navbar active="Services" />
       <PageMetadata
-        title="Services | Nexus Trio Consulting"
+        title="Accounting, Tax and Business Services in Kenya | Nexus Trio Consulting"
         description="Explore NGO project finance, business registration, payroll, business advisory, accounting and tax service areas from Nexus Trio Consulting."
       />
 

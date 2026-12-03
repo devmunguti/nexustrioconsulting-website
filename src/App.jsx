@@ -2,6 +2,7 @@ import Footer from './components/sections/Footer'
 import WhatsAppButton from './components/ui/WhatsAppButton'
 import { EnquiryDialogProvider } from './components/ui/EnquiryDialogProvider'
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { services } from './data/services'
 import './App.css'
 
 const Home = lazy(() => import('./pages/Home'))
@@ -13,6 +14,11 @@ const Team = lazy(() => import('./pages/Team'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Consultation = lazy(() => import('./pages/Consultation'))
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+
+function normalizePathname(pathname) {
+  return pathname === '/' ? '/' : pathname.replace(/\/+$/, '') || '/'
+}
 
 function normalizeLegacyHashRoute() {
   const legacyRoute = window.location.hash.match(/^#(\/[^#]*)(?:#(.+))?$/)
@@ -34,8 +40,13 @@ function getInitialLocation() {
     window.history.replaceState(null, '', `/team${window.location.search}${window.location.hash}`)
   }
 
+  const pathname = normalizePathname(window.location.pathname)
+  if (pathname !== window.location.pathname) {
+    window.history.replaceState(null, '', `${pathname}${window.location.search}${window.location.hash}`)
+  }
+
   return {
-    pathname: window.location.pathname,
+    pathname,
     hash: window.location.hash,
   }
 }
@@ -109,8 +120,12 @@ function App() {
 
   useEffect(() => {
     const updateLocation = () => {
+      const pathname = normalizePathname(window.location.pathname)
+      if (pathname !== window.location.pathname) {
+        window.history.replaceState(null, '', `${pathname}${window.location.search}${window.location.hash}`)
+      }
       setLocation({
-        pathname: window.location.pathname,
+        pathname,
         hash: window.location.hash,
       })
     }
@@ -136,13 +151,14 @@ function App() {
 
       const destination = new URL(link.href, window.location.href)
       if (destination.origin !== window.location.origin) return
-      if (destination.pathname === '/consultation' && !destination.search && !destination.hash) return
-      if (destination.pathname === window.location.pathname && destination.search === window.location.search) return
+      const destinationPath = normalizePathname(destination.pathname)
+      if (destinationPath === '/consultation' && !destination.search && !destination.hash) return
+      if (destinationPath === window.location.pathname && destination.search === window.location.search) return
 
       event.preventDefault()
-      window.history.pushState(null, '', `${destination.pathname}${destination.search}${destination.hash}`)
+      window.history.pushState(null, '', `${destinationPath}${destination.search}${destination.hash}`)
       setLocation({
-        pathname: destination.pathname,
+        pathname: destinationPath,
         hash: destination.hash,
       })
 
@@ -226,8 +242,11 @@ function App() {
   else if (routePath === '/team' || routePath === '/faq') page = <Team />
   else if (routePath === '/contact') page = <Contact />
   else if (routePath === '/consultation') page = <Consultation />
-  else if (routePath.startsWith('/services/')) page = <ServiceDetail />
-  else page = <Home />
+  else if (routePath.startsWith('/services/')) {
+    const slug = routePath.slice('/services/'.length)
+    page = services.some((service) => service.slug === slug) ? <ServiceDetail /> : <NotFound />
+  } else if (routePath === '/') page = <Home />
+  else page = <NotFound />
 
   return (
     <EnquiryDialogProvider>
