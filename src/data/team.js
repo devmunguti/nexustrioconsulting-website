@@ -4,20 +4,20 @@ import silviaPortrait from '../assets/silvia kioko.jpeg'
 
 export const teamMembers = [
   {
-    name: 'Jacob Kioko',
-    credentials: 'CPA',
-    photoPath: jacobPortrait,
-    email: 'jacob@nexustrioconsulting.co.ke',
-    role: '',
-    bio: '',
-    // TODO: Add a verified role and short bio when provided.
-  },
-  {
     name: 'Nicholas Muasa',
     credentials: 'CPA',
     postNominals: 'MSc',
     photoPath: nicholasPortrait,
     email: 'nicholas@nexustrioconsulting.co.ke',
+    role: '',
+    bio: '',
+    // TODO: Add a verified role and short bio when provided.
+  },
+  {
+    name: 'Jacob Kioko',
+    credentials: 'CPA',
+    photoPath: jacobPortrait,
+    email: 'jacob@nexustrioconsulting.co.ke',
     role: '',
     bio: '',
     // TODO: Add a verified role and short bio when provided.

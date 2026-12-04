@@ -103,12 +103,6 @@
   object-position: center 30%;
 }
 
-.kra-hero__slide--jacob .kra-hero__profile-caption {
-  border-left-color: #D71920;
-  background: rgba(18, 59, 98, .94);
-  color: #fff;
-}
-
 .kra-hero__profile--nicholas {
   top: 0;
   right: 0;
@@ -123,37 +117,6 @@
 
 .kra-hero__profile--nicholas .kra-hero__profile-image {
   object-position: center 22%;
-}
-
-.kra-hero__slide--nicholas .kra-hero__profile-caption {
-  right: 20px;
-  bottom: 18px;
-  left: 28%;
-  padding: 11px 14px;
-}
-
-.kra-hero__profile-caption {
-  position: absolute;
-  right: 14px;
-  bottom: 14px;
-  left: 14px;
-  display: grid;
-  gap: 4px;
-  padding: 11px 14px;
-  border-left: 3px solid #D7AD30;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, .94);
-  color: #123B62;
-  box-shadow: 0 6px 20px rgba(10, 35, 60, .12);
-}
-
-.kra-hero__profile-caption strong {
-  font-size: 15px;
-}
-
-.kra-hero__profile-caption span {
-  font-size: 11px;
-  line-height: 1.35;
 }
 
 .kra-hero__content {
@@ -436,12 +399,6 @@
     inset: 0;
     background: linear-gradient(90deg, rgba(17, 17, 17, .78), rgba(17, 17, 17, .5));
     content: '';
-  }
-
-  .kra-hero__slide--silvia .kra-hero__profile-caption,
-  .kra-hero__slide--jacob .kra-hero__profile-caption,
-  .kra-hero__slide--nicholas .kra-hero__profile-caption {
-    display: none;
   }
 
   .kra-hero__headline {

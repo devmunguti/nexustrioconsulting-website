@@ -7,8 +7,8 @@ import './HeroCarousel.css'
 const AUTO_ADVANCE_INTERVAL = 4000
 const featuredTeamMembers = [
   { name: 'Silvia Kioko', style: 'silvia' },
-  { name: 'Jacob Kioko', style: 'jacob', button: 'Talk to Jacob Kioko', enquiry: 'Talk to Jacob Kioko' },
-  { name: 'Nicholas Muasa', style: 'nicholas', button: 'Check my tax with Nicholas', enquiry: 'Check my tax with Nicholas Muasa' },
+  { name: 'Nicholas Muasa', style: 'nicholas', button: 'Talk to Nicholas Muasa', enquiry: 'Talk to Nicholas Muasa' },
+  { name: 'Jacob Kioko', style: 'jacob', button: 'Check my tax with Jacob', enquiry: 'Check my tax with Jacob Kioko' },
 ]
 
 function HeroCarousel({ activeIndex, onActiveIndexChange }) {
@@ -102,9 +102,6 @@ function HeroCarousel({ activeIndex, onActiveIndexChange }) {
           const profile = profileConfig
             ? teamMembers.find((member) => member.name === profileConfig.name)
             : null
-          const profileLabel = profile
-            ? `${profile.credentials ? `${profile.credentials} ` : ''}${profile.name}${profile.postNominals ? `, ${profile.postNominals}` : ''}`
-            : ''
 
           return (
             <article
@@ -137,10 +134,6 @@ function HeroCarousel({ activeIndex, onActiveIndexChange }) {
                     loading={index < 3 ? 'eager' : 'lazy'}
                     decoding="async"
                   />
-                  <div className="kra-hero__profile-caption">
-                    <strong>{profileLabel}</strong>
-                    {profile.role && <span>{profile.role}</span>}
-                  </div>
                 </div>
               )}
               <div className="kra-hero__content">

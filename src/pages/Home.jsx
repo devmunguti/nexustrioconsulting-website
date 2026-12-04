@@ -96,8 +96,8 @@ function Home() {
                 <div className="intro-actions"><Button href="/about">About Our Firm</Button></div>
               </div>
               <div className="arch-gallery">
-                <div className="arch arch-one"><img src={jacobPortrait} alt="Portrait of Jacob Kioko" width="1232" height="1277" loading="lazy" decoding="async" /></div>
-                <div className="arch arch-two"><img src={nicholasPortrait} alt="Portrait of Nicholas Muasa" width="1103" height="1426" loading="lazy" decoding="async" /></div>
+                <div className="arch arch-one"><img src={nicholasPortrait} alt="Portrait of Nicholas Muasa" width="1103" height="1426" loading="lazy" decoding="async" /></div>
+                <div className="arch arch-two"><img src={jacobPortrait} alt="Portrait of Jacob Kioko" width="1232" height="1277" loading="lazy" decoding="async" /></div>
                 <div className="brand-logo-badge">
                   <img src={companyLogo} alt="Nexus Trio Consulting Ltd logo" width="750" height="220" loading="lazy" decoding="async" />
                 </div>
