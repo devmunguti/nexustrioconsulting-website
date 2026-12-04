@@ -120,14 +120,14 @@ function Home() {
                 <article className="nx-team-preview__card" key={member.name}>
                   <img
                     src={member.photoPath}
-                    alt={`Portrait of ${member.credentials} ${member.name}${member.postNominals ? `, ${member.postNominals}` : ''}`}
+                    alt={`Portrait of ${member.credentials ? `${member.credentials} ` : ''}${member.name}${member.postNominals ? `, ${member.postNominals}` : ''}`}
                     width="76"
                     height="76"
                     loading="lazy"
                     decoding="async"
                   />
                   <div>
-                    <h3>{member.credentials} {member.name}{member.postNominals ? `, ${member.postNominals}` : ''}</h3>
+                    <h3>{member.credentials ? `${member.credentials} ` : ''}{member.name}{member.postNominals ? `, ${member.postNominals}` : ''}</h3>
                   </div>
                 </article>
               ))}

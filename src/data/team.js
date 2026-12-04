@@ -1,5 +1,6 @@
 import jacobPortrait from '../assets/jacob-kioko.jpeg'
 import nicholasPortrait from '../assets/nicholas-muasa.jpeg'
+import silviaPortrait from '../assets/silvia kioko.jpeg'
 
 export const teamMembers = [
   {
@@ -20,5 +21,12 @@ export const teamMembers = [
     role: '',
     bio: '',
     // TODO: Add a verified role and short bio when provided.
+  },
+  {
+    name: 'Silvia Kioko',
+    photoPath: silviaPortrait,
+    email: 'silvia@nexustrioconsulting.co.ke',
+    role: 'Communication and client relation',
+    bio: '',
   },
 ]

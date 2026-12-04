@@ -44,6 +44,18 @@
   content: '';
 }
 
+.kra-hero__slide--silvia::before {
+  background: linear-gradient(90deg, rgba(17, 17, 17, .96) 0%, rgba(17, 17, 17, .91) 50%, rgba(17, 17, 17, .38) 76%, rgba(17, 17, 17, .12) 100%);
+}
+
+.kra-hero__slide--jacob::before {
+  background: linear-gradient(105deg, rgba(17, 17, 17, .96) 0%, rgba(17, 17, 17, .9) 50%, rgba(17, 17, 17, .32) 100%);
+}
+
+.kra-hero__slide--nicholas::before {
+  background: linear-gradient(100deg, rgba(17, 17, 17, .97) 0%, rgba(17, 17, 17, .86) 53%, rgba(12, 45, 75, .24) 100%);
+}
+
 .kra-hero__image {
   position: absolute;
   inset: 0;
@@ -53,11 +65,113 @@
   opacity: .48;
 }
 
+.kra-hero__profile {
+  position: absolute;
+  z-index: 2;
+  right: 6%;
+  bottom: 0;
+  width: min(36%, 420px);
+  height: 92%;
+  overflow: hidden;
+  border: 5px solid rgba(255, 255, 255, .92);
+  border-bottom: 0;
+  border-radius: 220px 220px 12px 12px;
+  background: #fff;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, .28);
+}
+
+.kra-hero__profile-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.kra-hero__profile--jacob {
+  right: 7%;
+  width: min(35%, 420px);
+  height: 86%;
+  border: 1px solid rgba(255, 255, 255, .72);
+  border-bottom: 0;
+  border-radius: 24px 24px 0 0;
+  transform: rotate(1.5deg);
+  transform-origin: bottom center;
+}
+
+.kra-hero__profile--jacob .kra-hero__profile-image {
+  object-position: center 30%;
+}
+
+.kra-hero__slide--jacob .kra-hero__profile-caption {
+  border-left-color: #D71920;
+  background: rgba(18, 59, 98, .94);
+  color: #fff;
+}
+
+.kra-hero__profile--nicholas {
+  top: 0;
+  right: 0;
+  bottom: auto;
+  width: min(43%, 500px);
+  height: 100%;
+  border: 0;
+  border-left: 5px solid #D7AD30;
+  border-radius: 150px 0 0 0;
+  clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.kra-hero__profile--nicholas .kra-hero__profile-image {
+  object-position: center 22%;
+}
+
+.kra-hero__slide--nicholas .kra-hero__profile-caption {
+  right: 20px;
+  bottom: 18px;
+  left: 28%;
+  padding: 11px 14px;
+}
+
+.kra-hero__profile-caption {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  left: 14px;
+  display: grid;
+  gap: 4px;
+  padding: 11px 14px;
+  border-left: 3px solid #D7AD30;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, .94);
+  color: #123B62;
+  box-shadow: 0 6px 20px rgba(10, 35, 60, .12);
+}
+
+.kra-hero__profile-caption strong {
+  font-size: 15px;
+}
+
+.kra-hero__profile-caption span {
+  font-size: 11px;
+  line-height: 1.35;
+}
+
 .kra-hero__content {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: min(760px, calc(100% - 144px));
   padding: 48px 0 68px 64px;
+}
+
+.kra-hero__slide--silvia .kra-hero__content {
+  width: 54%;
+  padding-right: 8px;
+}
+
+.kra-hero__slide--jacob .kra-hero__content,
+.kra-hero__slide--nicholas .kra-hero__content {
+  width: 54%;
+  padding-right: 8px;
 }
 
 .kra-hero__audience {
@@ -212,6 +326,37 @@
     padding: 42px 0 104px 28px;
   }
 
+  .kra-hero__slide--silvia .kra-hero__content {
+    width: 53%;
+    padding-right: 0;
+  }
+
+  .kra-hero__slide--jacob .kra-hero__content,
+  .kra-hero__slide--nicholas .kra-hero__content {
+    width: 53%;
+    padding-right: 0;
+  }
+
+  .kra-hero__profile {
+    right: 4%;
+    width: 36%;
+    height: 84%;
+  }
+
+  .kra-hero__profile--jacob {
+    right: 4%;
+    width: 35%;
+    height: 82%;
+  }
+
+  .kra-hero__profile--nicholas {
+    top: 0;
+    right: 3%;
+    bottom: auto;
+    width: 42%;
+    height: 100%;
+  }
+
   .kra-hero__dots {
     grid-template-columns: repeat(5, 44px);
   }
@@ -234,18 +379,69 @@
 @media (max-width: 480px) {
   .kra-hero {
     width: calc(100% - 20px);
-    min-height: 460px;
+    min-height: 540px;
     border-radius: 12px;
   }
 
   .kra-hero__track,
   .kra-hero__slide {
-    min-height: 460px;
+    min-height: 540px;
   }
 
   .kra-hero__content {
     width: 100%;
     padding: 30px 22px 104px;
+  }
+
+  .kra-hero__slide--silvia::before {
+    background: linear-gradient(90deg, rgba(17, 17, 17, .98) 0%, rgba(17, 17, 17, .88) 65%, rgba(17, 17, 17, .62) 100%);
+  }
+
+  .kra-hero__slide--silvia .kra-hero__content,
+  .kra-hero__slide--jacob .kra-hero__content,
+  .kra-hero__slide--nicholas .kra-hero__content {
+    width: 100%;
+    padding: 30px 22px 104px;
+  }
+
+  .kra-hero__profile {
+    right: 0;
+    width: 48%;
+    height: 72%;
+    border-width: 3px;
+    border-right: 0;
+  }
+
+  .kra-hero__profile--jacob {
+    top: 8%;
+    right: 0;
+    bottom: auto;
+    width: 46%;
+    height: 56%;
+    opacity: .3;
+  }
+
+  .kra-hero__profile--nicholas {
+    top: 8%;
+    right: 0;
+    bottom: auto;
+    width: 46%;
+    height: 58%;
+    border-left-width: 3px;
+    opacity: .3;
+  }
+
+  .kra-hero__profile::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(17, 17, 17, .78), rgba(17, 17, 17, .5));
+    content: '';
+  }
+
+  .kra-hero__slide--silvia .kra-hero__profile-caption,
+  .kra-hero__slide--jacob .kra-hero__profile-caption,
+  .kra-hero__slide--nicholas .kra-hero__profile-caption {
+    display: none;
   }
 
   .kra-hero__headline {

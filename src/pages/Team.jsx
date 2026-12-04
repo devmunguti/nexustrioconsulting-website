@@ -68,11 +68,13 @@ function Team() {
                           WhatsApp {siteConfig.company.whatsapp.display}
                         </a>
                       )}
-                      <a
-                        href={`mailto:${member.email}?subject=${encodeURIComponent(enquiry)}&body=${encodeURIComponent(getEnquiryMessage(enquiry))}`}
-                      >
-                        Email {member.email}
-                      </a>
+                      {member.email && (
+                        <a
+                          href={`mailto:${member.email}?subject=${encodeURIComponent(enquiry)}&body=${encodeURIComponent(getEnquiryMessage(enquiry))}`}
+                        >
+                          Email {member.email}
+                        </a>
+                      )}
                     </div>
                   </div>
                 </article>

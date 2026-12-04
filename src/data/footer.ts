@@ -93,7 +93,7 @@ export const footerData: FooterData = {
       label: siteConfig.company.email,
       href: `mailto:${siteConfig.company.email}`,
     },
-    teamEmails: teamMembers.map((member) => ({
+    teamEmails: teamMembers.filter((member) => member.email !== null).map((member) => ({
       owner: member.name,
       label: member.email,
       href: `mailto:${member.email}`,
